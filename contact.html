@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — BizShorts</title>
+<meta name="google-adsense-account" content="ca-pub-6399896789860035">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6399896789860035" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#0a0814;--bg2:#14101e;--card:#17121f;--text:#f1eefc;--muted:#a6a0c2;--accent1:#ec48dc;--accent2:#38bdf8;--border:#2a2440}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f7f7fb;--bg2:#fff;--card:#fff;--text:#14101e;--muted:#5b5570;--border:#e4e1f0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
+header{background:var(--bg2);border-bottom:1px solid var(--border);padding:16px 20px}
+.top{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.top a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px}
+.top img{width:28px;height:28px;border-radius:7px}
+main{max-width:760px;margin:0 auto;padding:30px 20px 60px}
+h1{font-size:26px;margin-bottom:4px}
+.updated,.sub{color:var(--muted);font-size:13.5px;margin-bottom:28px}
+h2{font-size:18px;margin-top:28px;color:var(--accent2)}
+p,li{color:var(--muted);font-size:14.5px}
+a{color:var(--accent2)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:18px}
+.card h3{margin:0 0 10px;font-size:15px}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+input,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit;font-size:14px}
+textarea{min-height:110px}
+button{margin-top:18px;width:100%;padding:12px;border:0;border-radius:10px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#0a0814;font-weight:700;font-size:15px;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 16px;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<header><div class="top"><a href="./"><img src="assets/icon.png" alt="BizShorts logo">BizShorts</a></div></header>
+<main>
+<h1>Get in Touch</h1>
+<p class="sub">Questions, feedback, press, or a data/privacy request — reach us below.</p>
+<div class="card"><h3>📧 Email</h3><a href="mailto:support@bizshorts.co">support@bizshorts.co</a></div>
+<div class="card"><h3>📞 Phone</h3><a href="tel:+919913350762">+91 99133 50762</a></div>
+<div class="card"><h3>✉️ Send us a message</h3>
+<form action="mailto:support@bizshorts.co" method="post" enctype="text/plain">
+<label for="name">Name</label><input type="text" id="name" name="name" required>
+<label for="email">Email</label><input type="email" id="email" name="email" required>
+<label for="message">Message</label><textarea id="message" name="message" required></textarea>
+<button type="submit">Send Message</button>
+</form>
+<p>This opens your email app so you can send the message.</p></div>
+</main>
+<footer>© <span id="yr"></span> BizShorts · <a href="./">Home</a> · <a href="privacy">Privacy Policy</a></footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
