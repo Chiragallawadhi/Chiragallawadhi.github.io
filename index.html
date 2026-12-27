@@ -13,67 +13,128 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6399896789860035" crossorigin="anonymous"></script>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#0a0814;--bg2:#14101e;--card:#17121f;--text:#f1eefc;--muted:#a6a0c2;--accent1:#ec48dc;--accent2:#38bdf8;--border:#2a2440}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f7f7fb;--bg2:#fff;--card:#fff;--text:#14101e;--muted:#5b5570;--border:#e4e1f0}}
+:root{--bg:#f4f3fa;--card:#fff;--text:#17122b;--muted:#635d7a;--line:#e6e3f1;--pink:#d92bc8;--blue:#1d9bd8}
+:root[data-theme=dark]{--bg:#0b0915;--card:#17132a;--text:#f2effd;--muted:#a9a3c6;--line:#2b2545;--pink:#ec48dc;--blue:#38bdf8}
 body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,Segoe UI,Roboto,sans-serif}
-header{position:sticky;top:0;z-index:10;background:var(--bg2);border-bottom:1px solid var(--border);padding:14px 20px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1100px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
-.logo img{width:34px;height:34px;border-radius:9px}
-.logo span{background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.showcase{margin:36px 0}.showcase h2{font-size:20px;margin-bottom:4px}.showcase p{color:var(--muted);font-size:14px;margin:0 0 18px}
-.shots{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px}
-.shots img{height:360px;border-radius:18px;border:1px solid var(--border);flex:none;box-shadow:0 8px 30px rgba(236,72,220,.15)}
-.dl-btn{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#0a0814;font-weight:700;padding:9px 16px;border-radius:20px;text-decoration:none;font-size:14px;white-space:nowrap}
-nav{max-width:1100px;margin:12px auto 0;display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-nav button{flex:none;border:1px solid var(--border);background:transparent;color:var(--muted);padding:8px 16px;border-radius:18px;cursor:pointer;font-size:14px}
-nav button.active{background:var(--accent1);color:#fff;border-color:var(--accent1)}
-main{max-width:700px;margin:20px auto;padding:0 16px 60px}
-.banner{background:linear-gradient(135deg,#1a1430,#241a3d);color:#f1eefc;border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.banner h3{margin:0 0 4px;font-size:16px}.banner p{margin:0;color:#a6a0c2;font-size:13px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
-.card .src{font-size:12px;color:var(--accent2);font-weight:600;margin-bottom:6px}
-.card h2{font-size:17px;margin:0 0 8px;line-height:1.35}.card a{color:inherit;text-decoration:none}
-.card p{color:var(--muted);font-size:13.5px;line-height:1.5;margin:0 0 8px}.card .meta{font-size:12px;color:var(--muted)}
-.ad-card{background:var(--bg2);border:1px dashed var(--border);border-radius:14px;padding:10px;margin-bottom:14px;text-align:center}
-.loading{text-align:center;color:var(--muted);padding:40px 0}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 16px;border-top:1px solid var(--border)}
-footer a{color:var(--accent2);text-decoration:none}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:1080px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;margin-right:auto}
+.logo img{width:34px;height:34px;border-radius:9px}.logo b{color:var(--pink)}
+button{font:inherit;cursor:pointer;color:inherit}
+.ghost{border:1px solid var(--line);background:none;border-radius:20px;padding:7px 12px;font-size:13px;white-space:nowrap}
+.cta{background:linear-gradient(90deg,#ec48dc,#38bdf8);color:#0a0814;font-weight:700;border-radius:20px;padding:9px 16px;font-size:14px;white-space:nowrap}
+nav{max-width:1080px;margin:auto;padding:0 16px 10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;border:0;background:var(--bg);color:var(--muted);border-radius:18px;padding:8px 15px;font-size:14px;font-weight:600}
+nav button.on{background:var(--text);color:var(--card)}
+.wrap{max-width:1080px;margin:auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}
+.story{display:grid;grid-template-columns:230px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px;transition:transform .15s,box-shadow .15s}
+.story:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(60,30,120,.14)}
+.cover{min-height:190px;color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.cover i{font-style:normal;font-size:44px}.cover span{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.body{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.body h2{margin:0;font-size:19px;line-height:1.4}
+.meta{font-size:13px;color:var(--muted)}
+.acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.more{margin-right:auto;font-size:13.5px;font-weight:700;color:var(--blue)}
+.ghost.on{background:var(--pink);border-color:var(--pink);color:#fff}
+aside>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+aside h3{margin:0 0 6px;font-size:16px}aside p{margin:0 0 14px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.shots{display:flex;gap:10px;overflow-x:auto}.shots img{height:300px;border-radius:14px;border:1px solid var(--line)}
+.msg{text-align:center;color:var(--muted);padding:50px 10px}
+footer{text-align:center;color:var(--muted);font-size:13px;line-height:2;padding:24px 16px;border-top:1px solid var(--line)}
+footer a{color:var(--blue)}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}.story{grid-template-columns:minmax(0,1fr)}.cover{min-height:130px}.bar{gap:6px;padding:10px}.bar .cta{padding:8px 11px;font-size:13px}.ghost{padding:6px 9px}.logo{font-size:18px;gap:6px}.logo img{width:28px;height:28px}}
+#q{width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:14px;padding:12px 16px;font:inherit;font-size:14px;margin-bottom:14px}
+.story{grid-template-columns:104px minmax(0,1fr);margin-bottom:12px}
+.cover{min-height:0;align-items:center;justify-content:center}.cover span{display:none}.cover i{font-size:36px}
+.body{padding:14px 16px;gap:8px}.body h2{font-size:16.5px}
+.story.lead{grid-template-columns:minmax(0,1fr)}.lead .cover{min-height:150px;align-items:flex-start;justify-content:space-between}.lead .cover span{display:block}.lead .cover i{font-size:48px}.lead .body h2{font-size:23px}
+@media(max-width:820px){.story{grid-template-columns:72px minmax(0,1fr)}.story.lead{grid-template-columns:minmax(0,1fr)}.story:not(.lead) .cover{padding:8px}.story:not(.lead) .cover i{font-size:28px}.lead .cover{min-height:120px}.body{padding:12px}.lead .body h2{font-size:19px}}
 </style>
 </head>
 <body>
 <header>
-<div class="top"><div class="logo"><img src="icon.png" alt="BizShorts logo">Biz<span>Shorts</span></div><a class="dl-btn" href="#" id="playstore-link">📲 Get the App</a></div>
+<div class="bar">
+<a class="logo" href="./"><img src="icon.png" alt=""><span>Biz<b>Shorts</b></span></a>
+<button class="ghost" id="theme" aria-label="Switch light or dark">🌓</button>
+<button class="ghost" id="savedBtn">★ Saved</button>
+<a class="cta play">Get the app</a>
+</div>
 <nav id="cats"></nav>
 </header>
-<main>
-<div class="banner"><div><h3>Business news in seconds ⚡</h3><p>Get the full BizShorts experience — offline reading, instant alerts, English, Hindi and Kannada.</p></div><a class="dl-btn" href="#" id="playstore-link2">Install</a></div>
-<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6399896789860035" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
-<div id="feed"><div class="loading">Loading live news…</div></div>
-<div class="showcase"><h2>See BizShorts in action</h2><p>The same bite-sized feed, menu and markets coverage — in your pocket.</p>
-<div class="shots"><img src="screenshot-1.png" alt="BizShorts feed screenshot"><img src="screenshot-2.png" alt="BizShorts menu screenshot"><img src="screenshot-3.png" alt="BizShorts markets screenshot"></div></div>
-</main>
-<footer>© <span id="yr"></span> BizShorts · Business, markets &amp; tech news, delivered fast.<br>
-<a href="#" id="playstore-link3">Download the BizShorts app</a> · English, Hindi and Kannada<br>
-<a href="privacy">Privacy Policy</a> · <a href="contact">Contact Us</a></footer>
+<div class="wrap">
+<main><input id="q" type="search" placeholder="Search these headlines" aria-label="Search headlines"><div id="feed" aria-live="polite"></div></main>
+<aside>
+<div><h3>Business news in seconds ⚡</h3><p>Alerts, My Watchlist and read-aloud in the BizShorts app. English, Hindi and Kannada.</p><a class="cta play">Install the app</a></div>
+<div><h3>See the app</h3><div class="shots"><img src="screenshot-1.png" alt="BizShorts feed"><img src="screenshot-2.png" alt="BizShorts menu"><img src="screenshot-3.png" alt="BizShorts markets"></div></div>
+</aside>
+</div>
+<footer>© <span id="yr"></span> BizShorts · Headlines via Google News, linked to their publishers<br><a href="privacy">Privacy Policy</a> · <a href="contact">Contact Us</a></footer>
 <script>
-document.getElementById('yr').textContent = new Date().getFullYear();
-const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.aistudio.bizshorts.kxnv";
-["playstore-link","playstore-link2","playstore-link3"].forEach(id=>{document.getElementById(id).href = PLAY_STORE_URL;});
-const g=(p)=>"https://news.google.com/rss"+p+"hl=en-IN&gl=IN&ceid=IN:en";
-const CATEGORIES=[["My Feed",g("?")],["Business",g("/headlines/section/topic/BUSINESS?")],["Markets",g("/search?q=Sensex+Nifty+NSE+BSE&")],["Tech & AI",g("/headlines/section/topic/TECHNOLOGY?")],["Startups",g("/search?q=startup+funding+India&")],["Entertainment",g("/headlines/section/topic/ENTERTAINMENT?")],["Sports",g("/headlines/section/topic/SPORTS?")],["World",g("/headlines/section/topic/WORLD?")]];
-const navEl=document.getElementById('cats');
-CATEGORIES.forEach(([name,rss],i)=>{const b=document.createElement('button');b.textContent=name;if(i===0)b.className='active';
-b.onclick=()=>{document.querySelectorAll('#cats button').forEach(x=>x.classList.remove('active'));b.classList.add('active');loadFeed(rss,name);};navEl.appendChild(b);});
-function timeAgo(d){const m=Math.max(0,(Date.now()-new Date(d).getTime())/60000);if(m<60)return Math.round(m)+"m ago";if(m<1440)return Math.round(m/60)+"h ago";return Math.round(m/1440)+"d ago";}
-async function loadFeed(rssUrl,label){const feedEl=document.getElementById('feed');feedEl.innerHTML='<div class="loading">Loading '+label+'…</div>';
-try{const res=await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rssUrl));const data=await res.json();if(!data.items||!data.items.length)throw new Error("empty");feedEl.innerHTML='';
-data.items.slice(0,20).forEach((item,idx)=>{const card=document.createElement('div');card.className='card';const m=item.title.match(/- ([^-]+)$/);const src=m?m[1].trim():(data.feed.title||"Source");
-card.innerHTML=`<div class="src">${src}</div><h2><a href="${item.link}" target="_blank" rel="noopener">${item.title.replace(/ - [^-]+$/,'')}</a></h2><p>${(item.description||'').replace(/<[^>]+>/g,'').slice(0,160)}</p><div class="meta">${timeAgo(item.pubDate)}</div>`;
-feedEl.appendChild(card);
-if((idx+1)%4===0){const ad=document.createElement('div');ad.className='ad-card';ad.innerHTML='<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6399896789860035" data-ad-slot="0000000000" data-ad-format="fluid" data-ad-layout-key="-fb+5w+4e-db+86"></ins>';feedEl.appendChild(ad);(window.adsbygoogle=window.adsbygoogle||[]).push({});}});
-}catch(e){feedEl.innerHTML='<div class="loading">Couldn\'t load live feed right now. Please refresh.</div>';}}
-loadFeed(CATEGORIES[0][1],CATEGORIES[0][0]);
+const $=s=>document.querySelector(s);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+$('#yr').textContent=new Date().getFullYear();
+document.querySelectorAll('.play').forEach(a=>a.href="https://play.google.com/store/apps/details?id=com.aistudio.bizshorts.kxnv");
+let theme=store.get('theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+document.documentElement.dataset.theme=theme;
+$('#theme').onclick=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;store.set('theme',theme);};
+const g=p=>"https://news.google.com/rss"+p+"hl=en-IN&gl=IN&ceid=IN:en";
+const CATS=[
+["Business",g("/headlines/section/topic/BUSINESS?"),"💼","#6d28d9","#db2777"],
+["Markets",g("/search?q=Sensex+Nifty+NSE+BSE&"),"📈","#047857","#0ea5e9"],
+["Tech & AI",g("/headlines/section/topic/TECHNOLOGY?"),"🤖","#1d4ed8","#7c3aed"],
+["Startups",g("/search?q=startup+funding+India&"),"🚀","#c2410c","#db2777"],
+["Top stories",g("?"),"📰","#334155","#6366f1"],
+["World",g("/headlines/section/topic/WORLD?"),"🌍","#0f766e","#1e40af"],
+["Sports",g("/headlines/section/topic/SPORTS?"),"🏏","#15803d","#a16207"],
+["Entertainment",g("/headlines/section/topic/ENTERTAINMENT?"),"🎬","#9d174d","#7e22ce"]];
+let saved=store.get('saved',[]),current=0,showSaved=false;
+const ago=t=>{const m=Math.max(0,(Date.now()-t)/60000);if(isNaN(m))return '';return m<60?Math.round(m)+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago';};
+function card(s){
+ const c=CATS.find(x=>x[0]===s.cat)||CATS[0];
+ const art=el('article','story');
+ const TOPICS=[[/sensex|nifty|stock|share|market|ipo/i,'📈','#047857','#0ea5e9'],[/bank|rbi|loan|rupee|rate|tax|gst/i,'🏦','#1d4ed8','#0f766e'],[/gold|silver/i,'🪙','#a16207','#c2410c'],[/crypto|bitcoin/i,'₿','#b45309','#7c3aed'],[/oil|energy|power|solar/i,'⚡','#b91c1c','#d97706'],[/\bai\b|tech|chip|app|phone/i,'🤖','#1d4ed8','#7c3aed'],[/startup|funding/i,'🚀','#c2410c','#db2777'],[/car|auto|\bev\b/i,'🚗','#334155','#0ea5e9']];
+ const t=TOPICS.find(x=>x[0].test(s.title))||[null,c[2],c[3],c[4]];
+ const cover=el('div','cover');cover.style.background=`linear-gradient(140deg,${t[2]},${t[3]})`;cover.append(el('span','',c[0]),el('i','',t[1]));
+ const body=el('div','body');
+ const link=(cls,text)=>{const a=el('a',cls,text);a.href=/^https?:\/\//i.test(s.link)?s.link:'#';a.target='_blank';a.rel='noopener';return a;};
+ const h=el('h2');h.append(link('',s.title));
+ const acts=el('div','acts');
+ const isSaved=()=>saved.some(x=>x.link===s.link);
+ const save=el('button','ghost'+(isSaved()?' on':''),isSaved()?'★ Saved':'☆ Save');
+ save.onclick=()=>{saved=isSaved()?saved.filter(x=>x.link!==s.link):[s,...saved];store.set('saved',saved);save.className='ghost'+(isSaved()?' on':'');save.textContent=isSaved()?'★ Saved':'☆ Save';if(showSaved)renderSaved();};
+ const share=el('button','ghost','Share');
+ share.onclick=async()=>{if(navigator.share){try{await navigator.share({title:s.title,url:s.link})}catch(e){}}else{window.open('https://wa.me/?text='+encodeURIComponent(s.title+' '+s.link),'_blank','noopener');}};
+ acts.append(link('more','Read full story →'),save,share);
+ body.append(el('div','meta',[s.src,ago(s.time)].filter(Boolean).join(' · ')),h,acts);
+ art.append(cover,body);return art;
+}
+let list=[];
+function draw(){
+ const q=$('#q').value.trim().toLowerCase();
+ const found=(showSaved?saved:list).filter(x=>(x.title+' '+x.src).toLowerCase().includes(q));
+ const cards=found.map(card);if(cards.length&&!q)cards[0].classList.add('lead');
+ $('#feed').replaceChildren(...(cards.length?cards:[el('div','msg',q?'No headlines match your search.':'No saved stories yet. Tap ☆ Save on any story.')]));
+}
+function renderSaved(){draw();}
+$('#q').oninput=()=>draw();
+async function load(i){
+ current=i;showSaved=false;list=[];$('#q').value='';$('#savedBtn').className='ghost';
+ document.querySelectorAll('nav button').forEach((b,n)=>b.className=n===i?'on':'');
+ const f=$('#feed');f.replaceChildren(el('div','msg','Loading '+CATS[i][0]+'…'));
+ try{
+  const data=await (await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(CATS[i][1]))).json();
+  if(current!==i||showSaved)return;
+  if(!data.items||!data.items.length)throw 0;
+  list=data.items.slice(0,20).map(it=>{const m=it.title.match(/ - ([^-]+)$/);
+   return {cat:CATS[i][0],title:it.title.replace(/ - [^-]+$/,''),src:m?m[1].trim():'Google News',link:it.link,time:Date.parse(it.pubDate.replace(' ','T')+'Z')};});draw();
+ }catch(e){if(current===i&&!showSaved)f.replaceChildren(el('div','msg','Could not load the news right now. Please refresh.'));}
+}
+CATS.forEach((c,i)=>{const b=el('button','',c[0]);b.onclick=()=>load(i);$('#cats').append(b);});
+$('#savedBtn').onclick=()=>{if(showSaved){load(current);return;}showSaved=true;$('#savedBtn').className='ghost on';document.querySelectorAll('nav button').forEach(b=>b.className='');renderSaved();};
+load(0);
 </script>
 </body>
 </html>
